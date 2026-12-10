@@ -102,13 +102,14 @@ export function MonitorCard({
       whileHover={isHome ? { y: -3, transition: { duration: 0.2 } } : {}}
     >
       <Card
+        data-km-title={monitor.name}
         className={clsx(
-          'h-full grid grid-rows-[auto_1fr]',
+          'km-monitor-card h-full grid grid-rows-[auto_1fr]',
           isHome ? 'w-full' : 'w-full md:w-2/3 mx-auto',
-          isHome && 'cursor-pointer hover:shadow-md transition-all'
+          isHome && 'cursor-pointer transition-all'
         )}
       >
-        <CardHeader className="grid grid-cols-[1fr_auto] gap-4 items-start">
+        <CardHeader className="km-card-header grid grid-cols-[1fr_auto] gap-4 items-start">
           <div className="grid grid-rows-[auto_minmax(28px,auto)] gap-2 min-w-0 overflow-hidden">
             <div className="flex items-center gap-2 w-full min-w-0">
               <StatusIcon className={clsx(statusVisual.iconClassName, 'h-5 w-5 ml-1 shrink-0')} />
@@ -122,7 +123,13 @@ export function MonitorCard({
               {monitor.tags && monitor.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1">
                   {monitor.tags.map(tag => (
-                    <Chip key={tag.id} size="sm" variant="flat" style={getTagChipStyle(tag.color)}>
+                    <Chip
+                      key={tag.id}
+                      size="sm"
+                      variant="flat"
+                      className="km-tag-chip"
+                      style={getTagChipStyle(tag.color)}
+                    >
                       {tag.name}
                       {tag?.value && `: ${tag.value}`}
                     </Chip>
@@ -149,7 +156,7 @@ export function MonitorCard({
             )}
           </div>
         </CardHeader>
-        <CardBody className="grid grid-rows-[auto_auto_1fr] gap-4">
+        <CardBody className="km-card-body grid grid-rows-[auto_auto_1fr] gap-4">
           <StatusBlockIndicator heartbeats={heartbeats} isHome={isHome} showHeader={true} />
 
           <Divider />

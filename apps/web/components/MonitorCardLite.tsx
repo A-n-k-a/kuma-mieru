@@ -53,9 +53,10 @@ export function MonitorCardLite({
       whileHover={isHome ? { y: -3, transition: { duration: 0.2 } } : {}}
     >
       <Card
-        className={clsx('w-full h-auto', isHome && 'cursor-pointer hover:shadow-md transition-all')}
+        data-km-title={monitor.name}
+        className={clsx('km-monitor-card w-full h-auto', isHome && 'cursor-pointer transition-all')}
       >
-        <CardBody className="py-2 px-4">
+        <CardBody className="km-card-body py-2 px-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 flex-1 items-center gap-2">
               <StatusIcon className={clsx(statusVisual.iconClassName, 'h-5 w-5 shrink-0')} />
@@ -75,7 +76,7 @@ export function MonitorCardLite({
                       size="sm"
                       variant="flat"
                       style={getTagChipStyle(monitor.tags[0].color)}
-                      className="h-5"
+                      className="km-tag-chip h-5"
                     >
                       {monitor.tags[0].name}
                     </Chip>
@@ -89,7 +90,7 @@ export function MonitorCardLite({
                                 size="sm"
                                 variant="flat"
                                 style={getTagChipStyle(tag.color)}
-                                className="h-5"
+                                className="km-tag-chip h-5"
                               >
                                 {tag.name}
                                 {tag.value ? `: ${tag.value}` : ''}
@@ -98,7 +99,7 @@ export function MonitorCardLite({
                           </div>
                         }
                       >
-                        <Chip size="sm" variant="flat" className="h-5 cursor-help">
+                        <Chip size="sm" variant="flat" className="km-tag-chip h-5 cursor-help">
                           +{monitor.tags.length - 1}
                         </Chip>
                       </Tooltip>
