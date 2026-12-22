@@ -42,3 +42,7 @@ Open [localhost:3883](http://localhost:3883) to view your dashboard. To add more
 [Docker Compose](https://alice39s.github.io/kuma-mieru/en/deploy/docker/) · [Image tags](https://alice39s.github.io/kuma-mieru/en/guides/versioning/) · [Contributing](https://github.com/Alice39s/kuma-mieru/blob/main/CONTRIBUTING.md) · [MPL-2.0](LICENSE)
 
 [![Read the documentation](docs/readme/en/docs.svg)](https://alice39s.github.io/kuma-mieru/en/)
+
+[![Crowdin translation progress](https://raw.githubusercontent.com/Alice39s/kuma-mieru/badges/crowdin-en.svg)](https://crowdin.com/project/kuma-mieru)
+
+[This project is tested with BrowserStack](https://www.browserstack.com/)
